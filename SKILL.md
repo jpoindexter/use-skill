@@ -62,6 +62,30 @@ When NOT to use: pure conversation, trivial one-line answers, or when the user a
 - "Too many skills matched, I'll trim to the top 2" — the point of /use is all of them.
 - "I remember what that one says" — you remember its description. Read the skill.
 
+## Always-on mode (recommended)
+
+Typing `/use` requires knowing this skill exists — the same discovery problem it solves. Fix: make the sweep the default by adding one directive to your agent's **global** instruction file, so `/use` becomes the manual override instead of something to remember.
+
+Drop this block into the file for whichever agents you run:
+
+```markdown
+## Skill Sweep — always on
+On every non-trivial task (build, debug, review, design, plan — anything beyond a
+one-line answer), run the `use` skill sweep BEFORE working: enumerate the installed
+skills, load every relevant one, and apply them. Declare the matched roster. /use is
+the manual override; the sweep must happen without it.
+```
+
+| Agent | Global instruction file |
+|---|---|
+| Claude Code | `~/.claude/CLAUDE.md` |
+| Codex CLI | `~/.codex/AGENTS.md` |
+| Gemini CLI | `~/.gemini/GEMINI.md` |
+| opencode | `~/.config/opencode/AGENTS.md` |
+| Cursor / Copilot CLI | `AGENTS.md` in each project (no reliable global file) |
+
+For agents where this skill isn't installed as a native skill, change the directive's second line to: *"follow the procedure in `<repo path>/use-skill/SKILL.md`"*.
+
 ## Related
 
 - `find-skills` — discovers and installs NEW skills from the ecosystem (skills.sh). `/use` routes skills you already have; if the sweep finds a gap, suggest `find-skills`.

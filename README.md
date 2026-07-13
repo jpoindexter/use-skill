@@ -45,6 +45,10 @@ ln -s "$REPO" ~/.codex/skills/use
 
 For **Codex prompts** (`~/.codex/prompts/use.md`), **Gemini CLI** (`~/.gemini/commands/use.toml`), **opencode** (`~/.config/opencode/command/use.md`), and **Cursor** (`~/.cursor/commands/use.md`): create a command file whose prompt says — *"Read `<repo path>/SKILL.md` and follow its procedure exactly for: `$ARGUMENTS`"* (Gemini uses `{{args}}`).
 
+### Always-on (recommended)
+
+Typing `/use` requires knowing this skill exists — the same discovery problem it solves. Make the sweep the default instead: add the one-paragraph directive from [`SKILL.md` → "Always-on mode"](SKILL.md#always-on-mode-recommended) to your agent's global instruction file (`~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.gemini/GEMINI.md`, `~/.config/opencode/AGENTS.md`). Then every non-trivial task gets the sweep automatically, and `/use` is just the manual override.
+
 ## Related
 
 - [`find-skills`](https://skills.sh/) — discovers and installs *new* skills from the ecosystem. `/use` routes skills you already have; when the sweep finds a gap, `find-skills` fills it.
