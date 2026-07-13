@@ -1,0 +1,55 @@
+# use-skill — `/use` Skill Sweep Dispatcher
+
+A meta-skill for AI coding agents (Claude Code, Codex, Gemini CLI, opencode, Cursor). Type `/use <task>` and the agent sweeps its **entire installed-skill inventory**, selects **every** relevant skill — process, domain, and verification — loads them all, and does the task with their combined guidance.
+
+## The problem it fixes
+
+Agents with big skill libraries still work from memory. Given a task, they either invoke zero skills ("I know this domain") or grab the first plausible match and start. The rest of the inventory — the accessibility skill, the state-machine skill, the premortem skill whose descriptions literally name the task — never loads.
+
+## Measured effect
+
+Built test-first (RED → GREEN, per TDD-for-documentation):
+
+| | Skills invoked | Behavior |
+|---|---:|---|
+| **Baseline** (same task, no meta-skill) | 2 | First-match satisficing: two flow skills, everything else from memory. No roster, no process skills, no verification pass. |
+| **With `/use`** (same task) | 24 matched | Full sweep with declared roster, family dispatchers deduped, process → domain → verify load order, premortem included, footer separating load-bearing skills from loaded-but-unused. |
+
+Test task: "plan a settings screen for a React app" against an inventory of ~150 skills.
+
+## How it works
+
+1. State the task in one line.
+2. Enumerate the **full** inventory (the in-context available-skills list, or skill directories as fallback).
+3. Select every skill whose triggers overlap the task's work type, domain, platform, or implied quality dimensions. Borderline → include.
+4. Dedupe families — invoke a family dispatcher once instead of each member.
+5. Declare the roster: `Skills matched (N): …` — then load **all** of them, no cap.
+6. Load order: process skills → domain skills → verification skills.
+7. Do the task; conflicts resolve toward the more specific skill, and user instructions always beat a loaded skill's process demands.
+8. Footer: `Skills applied: …`
+
+Full procedure, quick-reference table, common mistakes, and red-flags list in [`SKILL.md`](SKILL.md).
+
+## Install
+
+```bash
+git clone https://github.com/jpoindexter/use-skill.git
+REPO="$(pwd)/use-skill"
+
+# Claude Code
+ln -s "$REPO" ~/.claude/skills/use
+
+# Codex CLI (skill + explicit /use prompt)
+ln -s "$REPO" ~/.codex/skills/use
+```
+
+For **Codex prompts** (`~/.codex/prompts/use.md`), **Gemini CLI** (`~/.gemini/commands/use.toml`), **opencode** (`~/.config/opencode/command/use.md`), and **Cursor** (`~/.cursor/commands/use.md`): create a command file whose prompt says — *"Read `<repo path>/SKILL.md` and follow its procedure exactly for: `$ARGUMENTS`"* (Gemini uses `{{args}}`).
+
+## Related
+
+- [`find-skills`](https://skills.sh/) — discovers and installs *new* skills from the ecosystem. `/use` routes skills you already have; when the sweep finds a gap, `find-skills` fills it.
+- [`biz-skills`](https://github.com/jpoindexter/biz-skills) — 264 business frameworks as a `/biz` dispatcher, same routing philosophy scoped to one library.
+
+## License
+
+MIT
