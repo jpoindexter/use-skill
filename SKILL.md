@@ -66,15 +66,19 @@ When NOT to use: pure conversation, trivial one-line answers, or when the user a
 
 Typing `/use` requires knowing this skill exists — the same discovery problem it solves. Fix: make the sweep the default by adding one directive to your agent's **global** instruction file, so `/use` becomes the manual override instead of something to remember.
 
-Drop this block into the file for whichever agents you run:
+Drop this block into the file for whichever agents you run. Keep the MUST/imperative wording — smoke-testing showed milder phrasing ("run the sweep before working") gets silently skipped by fast models, while Codex-class models honor it either way:
 
 ```markdown
-## Skill Sweep — always on
-On every non-trivial task (build, debug, review, design, plan — anything beyond a
-one-line answer), run the `use` skill sweep BEFORE working: enumerate the installed
-skills, load every relevant one, and apply them. Declare the matched roster. /use is
-the manual override; the sweep must happen without it.
+## Skill Sweep — always on (MANDATORY)
+BEFORE answering any non-trivial task (build, debug, review, design, plan — anything
+beyond a one-line factual answer), you MUST run the `use` skill sweep: enumerate the
+installed skill inventory, select every skill relevant to the task, read those skills,
+and apply them. Output a "Skills matched (N): ..." line before your answer and end
+with "Skills applied: ...". Do NOT skip this because the task seems simple enough to
+answer from memory — that instinct is the exact failure this rule exists to prevent.
 ```
+
+For agents without a native skills folder, replace "run the `use` skill sweep" with: *"read `<repo path>/use-skill/SKILL.md` with your file-read tool and follow its procedure (inventory at `~/.claude/skills/`, one subfolder per skill, description in each `SKILL.md` frontmatter)"*.
 
 | Agent | Global instruction file |
 |---|---|
