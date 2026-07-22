@@ -29,7 +29,7 @@ When NOT to use: pure conversation, trivial one-line answers, or when the user a
    - **platform/technology** (iOS, React, CSS, SQL)
    - **quality dimensions the task implies** (accessibility, performance, security, testing)
    Cast wide — include process skills, domain skills, AND verification skills. When in doubt about a borderline skill, include it; you can discard after reading.
-4. **Dedupe families.** If a family dispatcher exists (e.g. `ios`, `design`, `dec`, `blind`, `userflow`, `biz`), invoke the dispatcher once instead of each member — unless the task names a specific member skill.
+4. **Dedupe families.** If a family dispatcher exists (e.g. `ios`, `design`, `dec`, `blind`, `userflow`, `biz`, `pm`), invoke the dispatcher once instead of each member — unless the task names a specific member skill.
 5. **Declare the roster.** Before loading, output one line: `Skills matched (N): a, b, c…`. Then load them ALL — no cap. If N is huge (>12 after family dedupe), that's still the roster; the user asked for all of them.
 6. **Load in this order:** process skills (brainstorming, planning, debugging) → domain/implementation skills → verification/review skills. In Claude Code, load via the Skill tool. In other agents, Read each skill's `SKILL.md`.
 7. **Do the task** applying the combined guidance. Where two skills conflict, follow the more specific one and say so. Where a loaded skill's process (interactive Q&A gates, mandated report files) conflicts with the user's explicit instructions (e.g. "answer in one message"), the user instruction wins — note the conflict in one line and fold the skill's substance into the deliverable.
@@ -45,6 +45,7 @@ When NOT to use: pure conversation, trivial one-line answers, or when the user a
 | review / audit / "is this good" | code review, security, a11y audit, heuristics, blind-spot |
 | estimate / plan / roadmap | outside-view, premortem, prioritization |
 | business / pricing / strategy | business frameworks, negotiation, focus |
+| product discovery / strategy / metrics / AI product | `pm` dispatcher |
 | ship / deploy / release | verification, preflight, release checklists |
 
 ## Common mistakes
@@ -93,3 +94,4 @@ For agents where this skill isn't installed as a native skill, change the direct
 ## Related
 
 - `find-skills` — discovers and installs NEW skills from the ecosystem (skills.sh). `/use` routes skills you already have; if the sweep finds a gap, suggest `find-skills`.
+- [`product-management-skills`](https://github.com/jpoindexter/product-management-skills) — `/pm` dispatcher for discovery, strategy, positioning, pricing, metrics, experiments, delivery, and AI-product decisions.
