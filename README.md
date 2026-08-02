@@ -20,7 +20,7 @@ Test task: "plan a settings screen for a React app" against an inventory of ~150
 ## How it works
 
 1. State the task in one line.
-2. Enumerate the **full** inventory (the in-context available-skills list, or skill directories as fallback).
+2. Enumerate the **full** inventory (the in-context available-skills list, or skill directories as fallback). For skill edits, resolve installed copies to their canonical Git source; do not treat caches or vendor snapshots as authoritative.
 3. Select every skill whose triggers overlap the task's work type, domain, platform, or implied quality dimensions. Borderline → include.
 4. Dedupe families — invoke a family dispatcher once instead of each member.
 5. Declare the roster: `Skills matched (N): …` — then load **all** of them, no cap.

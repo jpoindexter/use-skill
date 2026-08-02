@@ -23,6 +23,7 @@ When NOT to use: pure conversation, trivial one-line answers, or when the user a
 
 1. **State the task** in one line. If `/use` had no task text, ask for it — nothing else.
 2. **Enumerate the full inventory.** Primary source: the available-skills list already in your context (system prompt / system-reminder). Fallback when no list is in context (e.g. non-Claude agents): list the skill directories and read each `SKILL.md` frontmatter — `~/.claude/skills/`, `~/.codex/skills/`, plus any project `.claude/skills/`. Sweep ALL of it; do not stop at the first plausible match.
+   - When changing a skill, resolve the installed copy to its canonical source-controlled repository before editing. Compare bytes, inspect the installer or provenance, and preserve unrelated work. Never edit a plugin cache, generated copy, or vendored snapshot as if it were the source. If ownership is ambiguous, report the ambiguity instead of guessing.
 3. **Select every relevant skill.** A skill is relevant if its description's triggers overlap the task's:
    - **work type** (new feature → brainstorming/planning; bug → debugging; review → review skills; estimate → outside-view)
    - **domain/artifact** (UI screen, API, form, doc, deploy, git)
@@ -56,6 +57,7 @@ When NOT to use: pure conversation, trivial one-line answers, or when the user a
 - **Double-loading families:** invoking a dispatcher AND five of its members. Dispatcher covers the family.
 - **Description-recall as reading:** deciding a skill "basically says X" from its description. Load it; skills evolve.
 - **Silent roster:** loading skills without declaring the matched list — the user can't correct scope they can't see.
+- **Editing the installed copy:** changing `~/.codex/skills`, `~/.claude/skills`, a plugin cache, or a vendor snapshot without locating the canonical Git source. The apparent fix will drift or be overwritten.
 
 ## Red flags — stop and re-sweep
 
