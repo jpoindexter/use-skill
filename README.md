@@ -34,14 +34,15 @@ Full procedure, quick-reference table, common mistakes, and red-flags list in [`
 
 ```bash
 git clone https://github.com/jpoindexter/use-skill.git
-REPO="$(pwd)/use-skill"
-
-# Claude Code
-ln -s "$REPO" ~/.claude/skills/use
-
-# Codex CLI (skill + explicit /use prompt)
-ln -s "$REPO" ~/.codex/skills/use
+cd use-skill
+./install.sh
 ```
+
+The installer creates non-destructive links for Claude Code, Codex, and the shared
+agent skill root. It refuses to overwrite an existing file or a link to a different
+checkout. Run `./install.sh --check` to verify all three links. Start a new task after
+installation so the host rebuilds its skill inventory; an already-running task may
+continue to report the skill as unavailable because its inventory snapshot is stale.
 
 For **Codex prompts** (`~/.codex/prompts/use.md`), **Gemini CLI** (`~/.gemini/commands/use.toml`), **opencode** (`~/.config/opencode/command/use.md`), and **Cursor** (`~/.cursor/commands/use.md`): create a command file whose prompt says — *"Read `<repo path>/SKILL.md` and follow its procedure exactly for: `$ARGUMENTS`"* (Gemini uses `{{args}}`).
 
