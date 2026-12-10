@@ -10,7 +10,7 @@ if [[ "$mode" != "install" && "$mode" != "--check" ]]; then
 fi
 
 claude_root=${USE_SKILL_CLAUDE_ROOT:-"$HOME/.claude/skills"}
-codex_root=${USE_SKILL_CODEX_ROOT:-"$HOME/.codex/skills"}
+codex_root=${USE_SKILL_CODEX_ROOT:-"${CODEX_HOME:-$HOME/.codex}/skills"}
 agents_root=${USE_SKILL_AGENTS_ROOT:-"$HOME/.agents/skills"}
 targets=(
   "$claude_root/use"

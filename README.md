@@ -1,6 +1,6 @@
 # use-skill — `/use` Skill Sweep Dispatcher
 
-A meta-skill for AI coding agents (Claude Code, Codex, Gemini CLI, opencode, Cursor). Type `/use <task>` and the agent sweeps its **entire installed-skill inventory**, selects **every** relevant skill — process, domain, and verification — loads them all, and does the task with their combined guidance.
+A meta-skill for AI coding agents (Claude Code, Codex, Gemini CLI, opencode, Cursor). Select `$use` in the Codex skill picker or type `/use <task>` in Claude Code. The agent sweeps its **entire installed-skill inventory**, selects **every** relevant skill — process, domain, and verification — loads them all, and does the task with their combined guidance.
 
 ## The problem it fixes
 
@@ -38,13 +38,17 @@ cd use-skill
 ./install.sh
 ```
 
+The installer honors `CODEX_HOME` for Codex and `USE_SKILL_CODEX_ROOT` for an explicit skill directory. Run `bash tests/install.sh` for an isolated install check.
+
 The installer creates non-destructive links for Claude Code, Codex, and the shared
 agent skill root. It refuses to overwrite an existing file or a link to a different
 checkout. Run `./install.sh --check` to verify all three links. Start a new task after
 installation so the host rebuilds its skill inventory; an already-running task may
 continue to report the skill as unavailable because its inventory snapshot is stale.
 
-For **Codex prompts** (`~/.codex/prompts/use.md`), **Gemini CLI** (`~/.gemini/commands/use.toml`), **opencode** (`~/.config/opencode/command/use.md`), and **Cursor** (`~/.cursor/commands/use.md`): create a command file whose prompt says — *"Read `<repo path>/SKILL.md` and follow its procedure exactly for: `$ARGUMENTS`"* (Gemini uses `{{args}}`).
+In Codex, type `$use` to explicitly select the installed skill, even if `/use` returns no command. A separate prompt file is unnecessary.
+
+For **Gemini CLI** (`~/.gemini/commands/use.toml`), **opencode** (`~/.config/opencode/command/use.md`), and **Cursor** (`~/.cursor/commands/use.md`): create a command file whose prompt says — *"Read `<repo path>/SKILL.md` and follow its procedure exactly for: `$ARGUMENTS`"* (Gemini uses `{{args}}`).
 
 ### Always-on (recommended)
 

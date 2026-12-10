@@ -1,6 +1,6 @@
 ---
 name: use
-description: Use when the user invokes /use followed by a task, asks "which skills apply to this", or hands over any non-trivial task where installed skills might exist but haven't been loaded — especially when about to work from memory in a domain the skill inventory covers.
+description: Use when the user invokes $use or /use followed by a task, asks "which skills apply to this", or hands over any non-trivial task where installed skills might exist but haven't been loaded — especially when about to work from memory in a domain the skill inventory covers.
 ---
 
 # /use — Skill Sweep Dispatcher
@@ -13,7 +13,7 @@ The failure mode this fixes: an agent receives a task, feels competent, and answ
 
 ## When to use
 
-- The user typed `/use <task>` — the text after `/use` is the task.
+- The user selected `$use` in Codex or typed `/use <task>` in Claude Code — the text after `/use` is the task.
 - The user asks "what skills apply?" / "use whatever skills fit".
 - You're starting a task and haven't checked the inventory yet.
 
@@ -21,8 +21,8 @@ When NOT to use: pure conversation, trivial one-line answers, or when the user a
 
 ## Procedure
 
-1. **State the task** in one line. If `/use` had no task text, ask for it — nothing else.
-2. **Enumerate the full inventory.** Primary source: the available-skills list already in your context (system prompt / system-reminder). Fallback when no list is in context (e.g. non-Claude agents): list the skill directories and read each `SKILL.md` frontmatter — `~/.claude/skills/`, `~/.codex/skills/`, plus any project `.claude/skills/`. Sweep ALL of it; do not stop at the first plausible match.
+1. **State the task** in one line. If the invocation had no task text, ask for it — nothing else.
+2. **Enumerate the inventory available to this task.** Start with the current host's enabled skill list, including namespaced plugins. If the list is truncated or missing, inspect skill frontmatter in the current repository’s `.agents/skills`, `.claude/skills` and configured project roots, then `~/.agents/skills`, `${CODEX_HOME:-~/.codex}/skills` and `~/.claude/skills` as applicable. Include the Codex system skill directory when relevant. Treat disk matches as candidates. Respect disabled skills, project scope and host precedence. Count aliases of the same skill once, and keep distinct namespaced skills separate. Do not copy or reinstall a skill because autocomplete didn’t list it.
    - When changing a skill, resolve the installed copy to its canonical source-controlled repository before editing. Compare bytes, inspect the installer or provenance, and preserve unrelated work. Never edit a plugin cache, generated copy, or vendored snapshot as if it were the source. If ownership is ambiguous, report the ambiguity instead of guessing.
 3. **Select every relevant skill.** A skill is relevant if its description's triggers overlap the task's:
    - **work type** (new feature → brainstorming/planning; bug → debugging; review → review skills; estimate → outside-view)
