@@ -20,15 +20,21 @@ Test task: "plan a settings screen for a React app" against an inventory of ~150
 ## How it works
 
 1. State the task in one line.
-2. Enumerate the **full** inventory (the in-context available-skills list, or skill directories as fallback). For skill edits, resolve installed copies to their canonical Git source; do not treat caches or vendor snapshots as authoritative.
+2. Refresh the **full** inventory for the current workspace. On Codex, the bundled inventory helper reads the live [skill catalog](https://learn.chatgpt.com/docs/app-server#skills), including enabled plugins and newly installed skills. On other hosts, combine the host list with the relevant skill directories. For skill edits, resolve installed copies to their canonical Git source.
 3. Select every skill whose triggers overlap the task's work type, domain, platform, or implied quality dimensions. Borderline → include.
-4. Dedupe families — invoke a family dispatcher once instead of each member.
+4. Use a family dispatcher for the skills it routes to and retain relevant skills outside its routing scope.
 5. Declare the roster: `Skills matched (N): …` — then load **all** of them, no cap.
 6. Load order: process skills → domain skills → verification skills.
 7. Do the task; conflicts resolve toward the more specific skill, and user instructions always beat a loaded skill's process demands.
 8. Footer: `Skills applied: …`
 
 Full procedure, quick-reference table, common mistakes, and red-flags list in [`SKILL.md`](SKILL.md).
+
+To inspect the current Codex inventory directly, run this from the checkout with Python 3 and Codex on PATH. The output is one JSON record per enabled skill, including its description, path, and scope.
+
+```bash
+python3 scripts/codex-inventory.py --cwd /path/to/workspace
+```
 
 ## Install
 

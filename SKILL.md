@@ -17,12 +17,20 @@ The failure mode this fixes: an agent receives a task, feels competent, and answ
 - The user asks "what skills apply?" / "use whatever skills fit".
 - You're starting a task and haven't checked the inventory yet.
 
-When NOT to use: pure conversation, trivial one-line answers, or when the user already named the exact skills to load (just load those).
+Skip the sweep for casual conversation, trivial one-line answers, or requests that explicitly limit work to a named set of skills.
 
 ## Procedure
 
 1. **State the task** in one line. If the invocation had no task text, ask for it — nothing else.
-2. **Enumerate the inventory available to this task.** Start with the current host's enabled skill list, including namespaced plugins. If the list is truncated or missing, inspect skill frontmatter in the current repository’s `.agents/skills`, `.claude/skills` and configured project roots, then `~/.agents/skills`, `${CODEX_HOME:-~/.codex}/skills` and `~/.claude/skills` as applicable. Include the Codex system skill directory when relevant. Treat disk matches as candidates. Respect disabled skills, project scope and host precedence. Count aliases of the same skill once, and keep distinct namespaced skills separate. Do not copy or reinstall a skill because autocomplete didn’t list it.
+2. **Refresh the complete inventory for the task’s working directory.** On Codex, run [the inventory helper](scripts/codex-inventory.py) on every sweep, even when the prompt already contains a skill list. Use the directory containing this `SKILL.md` to resolve the script path. Keep the output in a temporary file and search its names and descriptions with broad queries for the work type, domain, platform, and verification needs. Read result ranges in chunks if tool output truncates.
+
+   ```sh
+   inventory_file=$(mktemp)
+   python3 "<use skill directory>/scripts/codex-inventory.py" --cwd "$PWD" > "$inventory_file"
+   ```
+
+   - The helper reads enabled project, user, system, and plugin skills from Codex’s [workspace skill catalog](https://learn.chatgpt.com/docs/app-server#skills). It refreshes newly installed skills and preserves namespaced plugins and distinct definitions. Include any additional active-host skills from the task context, such as a tool or plugin available only in the current session.
+   - If the live query is unavailable, combine the current host’s enabled list with applicable workspace and configured skill roots, including `.agents/skills`, `.claude/skills`, `~/.agents/skills`, `${CODEX_HOME:-$HOME/.codex}/skills` and `~/.claude/skills` as supported by the host. Read frontmatter and verify eligibility before invoking a filesystem candidate. Respect disabled skills, project scope, and host precedence. Count aliases of the same skill once.
    - When changing a skill, resolve the installed copy to its canonical source-controlled repository before editing. Compare bytes, inspect the installer or provenance, and preserve unrelated work. Never edit a plugin cache, generated copy, or vendored snapshot as if it were the source. If ownership is ambiguous, report the ambiguity instead of guessing.
 3. **Select every relevant skill.** A skill is relevant if its description's triggers overlap the task's:
    - **work type** (new feature → brainstorming/planning; bug → debugging; review → review skills; estimate → outside-view)
@@ -30,7 +38,7 @@ When NOT to use: pure conversation, trivial one-line answers, or when the user a
    - **platform/technology** (iOS, React, CSS, SQL)
    - **quality dimensions the task implies** (accessibility, performance, security, testing)
    Cast wide — include process skills, domain skills, AND verification skills. When in doubt about a borderline skill, include it; you can discard after reading.
-4. **Dedupe families.** If a family dispatcher exists (e.g. `ios`, `design`, `dec`, `blind`, `userflow`, `biz`, `pm`), invoke the dispatcher once instead of each member — unless the task names a specific member skill.
+4. **Dedupe families.** Use a dispatcher for the members it explicitly routes to. Keep directly requested skills and independently relevant skills from other families in the sweep. For product work, check `pm` and the relevant book-specific skills in the live inventory. A task may need skills from multiple collections, such as a discovery interview from `cdh-*`, a release slice from `usm-*`, and a time appetite from `shapeup-*`.
 5. **Declare the roster.** Before loading, output one line: `Skills matched (N): a, b, c…`. Then load them ALL — no cap. If N is huge (>12 after family dedupe), that's still the roster; the user asked for all of them.
 6. **Load in this order:** process skills (brainstorming, planning, debugging) → domain/implementation skills → verification/review skills. In Claude Code, load via the Skill tool. In other agents, Read each skill's `SKILL.md`.
 7. **Do the task** applying the combined guidance. Where two skills conflict, follow the more specific one and say so. Where a loaded skill's process (interactive Q&A gates, mandated report files) conflicts with the user's explicit instructions (e.g. "answer in one message"), the user instruction wins — note the conflict in one line and fold the skill's substance into the deliverable.
@@ -47,6 +55,12 @@ When NOT to use: pure conversation, trivial one-line answers, or when the user a
 | estimate / plan / roadmap | outside-view, premortem, prioritization |
 | business / pricing / strategy | business frameworks, negotiation, focus |
 | product discovery / strategy / metrics / AI product | `pm` dispatcher |
+| Teresa Torres / continuous discovery / opportunity solution trees / discovery assumptions | relevant installed `cdh-*` skills |
+| Ryan Singer / Shape Up / shaping pitches / appetites / betting tables / Hill Charts / scope hammering | relevant installed `shapeup-*` skills |
+| Jeff Patton / User Story Mapping / narrative backbone / release slicing / Three Cs / opportunity canvas | relevant installed `usm-*` skills |
+| Abhi Basu Thakur / Practical Software Project Management / delivery ownership / program boundaries / lifecycle handoffs / delivery progress signals | relevant installed `pspm-*` skills |
+| Johannsen, Kramer and Stokar von Neuforn / Foundations for Software Project Management / dependency-ordered plans / milestone drift / project recovery / acceptance / project quality and risk | relevant installed `fspm-*` skills. Start with `fspm-plan-project` for a new plan, `fspm-track-project-progress` for a status check, or `fspm-recover-project` for a threatened commitment. |
+| Baidu Unlimited OCR / labeled page output / local PDF to Markdown with page breaks | `unlimited-ocr` when the task names the runner or requests its workflow |
 | ship / deploy / release | verification, preflight, release checklists |
 
 ## Common mistakes
@@ -54,7 +68,7 @@ When NOT to use: pure conversation, trivial one-line answers, or when the user a
 - **Working from memory:** "I know React forms" → the inventory has form-flow, a11y, and component-state skills that know more. Sweep first.
 - **First-match satisficing:** loading one skill and starting. The instruction is *every* relevant skill, not the best one.
 - **Skipping process skills:** jumping to domain skills without brainstorming/debugging discipline when the work type calls for it.
-- **Double-loading families:** invoking a dispatcher AND five of its members. Dispatcher covers the family.
+- **Double-loading families:** check which members the dispatcher actually routes to before adding direct matches.
 - **Description-recall as reading:** deciding a skill "basically says X" from its description. Load it; skills evolve.
 - **Silent roster:** loading skills without declaring the matched list — the user can't correct scope they can't see.
 - **Editing the installed copy:** changing `~/.codex/skills`, `~/.claude/skills`, a plugin cache, or a vendor snapshot without locating the canonical Git source. The apparent fix will drift or be overwritten.
@@ -97,3 +111,8 @@ For agents where this skill isn't installed as a native skill, change the direct
 
 - `find-skills` — discovers and installs NEW skills from the ecosystem (skills.sh). `/use` routes skills you already have; if the sweep finds a gap, suggest `find-skills`.
 - [`product-management-skills`](https://github.com/jpoindexter/product-management-skills) — `/pm` dispatcher for discovery, strategy, positioning, pricing, metrics, experiments, delivery, and AI-product decisions.
+- [Continuous Discovery Habits skills](https://github.com/jpoindexter/continuous-discovery-habits-skills) — `cdh-*`.
+- [Shape Up skills](https://github.com/jpoindexter/shape-up-skills) — `shapeup-*`.
+- [User Story Mapping skills](https://github.com/jpoindexter/user-story-mapping-skills) — `usm-*`.
+- [Practical Software Project Management skills](https://github.com/jpoindexter/practical-software-project-management-skills) — `pspm-*`.
+- [Software Project Management Foundations skills](https://github.com/jpoindexter/software-project-management-foundations-skills) — `fspm-*`.
