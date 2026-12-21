@@ -65,7 +65,7 @@ Typing `/use` requires knowing this skill exists — the same discovery problem 
 - [`find-skills`](https://skills.sh/) — discovers and installs *new* skills from the ecosystem. `/use` routes skills you already have; when the sweep finds a gap, `find-skills` fills it.
 - [`biz-skills`](https://github.com/jpoindexter/biz-skills) — 264 business frameworks as a `/biz` dispatcher, same routing philosophy scoped to one library.
 - [`product-management-skills`](https://github.com/jpoindexter/product-management-skills) — `/pm` dispatcher for evidence-based product discovery, strategy, metrics, delivery, and AI-product decisions.
-- [Product Acceptance](https://github.com/jpoindexter/product-acceptance) — `product-acceptance` for project-specific acceptance criteria and evidence tracking.
+- [Product Acceptance](https://github.com/jpoindexter/product-acceptance) — `product-acceptance` routes the [BDD, ISTQB and companion catalog](https://github.com/jpoindexter/product-acceptance/blob/main/references/catalog.md). Install the suite with `python3 scripts/install.py` from that checkout.
 
 ## License
 
