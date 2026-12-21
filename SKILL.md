@@ -55,6 +55,7 @@ Skip the sweep for casual conversation, trivial one-line answers, or requests th
 | estimate / plan / roadmap | outside-view, premortem, prioritization |
 | business / pricing / strategy | business frameworks, negotiation, focus |
 | product discovery / strategy / metrics / AI product | `pm` dispatcher |
+| Full-product acceptance criteria / end-to-end persona journeys / edge-case coverage / acceptance tracker / release readiness | `product-acceptance` for scoped, observable checks and evidence requirements. Use the relevant verification skills to exercise the actual product. |
 | AI agent engineering, autonomous operations, agent harnesses, Dibia, Gulli and Nawalgaria | Start with the installed `agent-ops` dispatcher. Match the first unresolved job to one `aops-*` procedure. Load another only if the result requires it. Keep product priorities with `pm`. Instructions grant no tool permissions. |
 | Agent planning, dispatch, interruption or recovery | Use `aops-decompose` for dependencies, `aops-prioritize` for ready work, `aops-trigger` for unattended starts, `aops-interrupt` for active corrections, or `aops-checkpoint` for uncertain past effects. |
 | Agent verification, grading and improvement | Use `aops-verify` for one artifact, `aops-evaluate` for a suite, `aops-judge` for qualification, `aops-trajectory` for action history, or `aops-skill-delta` for a bounded procedure update. |
@@ -114,6 +115,7 @@ For agents where this skill isn't installed as a native skill, change the direct
 
 - `find-skills` — discovers and installs NEW skills from the ecosystem (skills.sh). `/use` routes skills you already have; if the sweep finds a gap, suggest `find-skills`.
 - [`product-management-skills`](https://github.com/jpoindexter/product-management-skills) — `/pm` dispatcher for discovery, strategy, positioning, pricing, metrics, experiments, delivery, and AI-product decisions.
+- [Product Acceptance](https://github.com/jpoindexter/product-acceptance) — `product-acceptance` for project-specific acceptance criteria and evidence tracking.
 - [Agent Operations](https://github.com/jpoindexter/agent-operations-skills) — `agent-ops` and `aops-*`.
 - [Continuous Discovery Habits skills](https://github.com/jpoindexter/continuous-discovery-habits-skills) — `cdh-*`.
 - [Shape Up skills](https://github.com/jpoindexter/shape-up-skills) — `shapeup-*`.
