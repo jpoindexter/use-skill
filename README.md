@@ -17,11 +17,15 @@ Built test-first (RED → GREEN, per TDD-for-documentation):
 
 Test task: "plan a settings screen for a React app" against an inventory of ~150 skills.
 
-## AI quality and agent loops
+## Product acceptance and agent loops
 
-With [Product Acceptance](https://github.com/jpoindexter/product-acceptance) installed, `$use` can select from 100 [Evals workflows](https://github.com/jpoindexter/product-acceptance/blob/main/references/catalog.md#evals-for-ai-engineers) and 120 [Loop Engineering workflows](https://github.com/jpoindexter/product-acceptance/blob/main/references/catalog.md#loop-engineering-playbook). Rerun `python3 scripts/install.py` from that checkout after updating it.
+With [Product Acceptance](https://github.com/jpoindexter/product-acceptance) installed, `$use` can select from 112 [BDD workflows](https://github.com/jpoindexter/product-acceptance/blob/main/references/catalog.md#bdd-focused-procedures), 94 [Modern Software Testing workflows](https://github.com/jpoindexter/product-acceptance/blob/main/references/catalog.md#modern-software-testing-techniques), 129 [Evals workflows](https://github.com/jpoindexter/product-acceptance/blob/main/references/catalog.md#evals-for-ai-engineers), and 178 [Loop Engineering workflows](https://github.com/jpoindexter/product-acceptance/blob/main/references/catalog.md#loop-engineering-playbook). The [focused routes](https://github.com/jpoindexter/product-acceptance/blob/main/references/routing.md#focused-procedures) cover 145 additional commands and the [offline calculators](https://github.com/jpoindexter/product-acceptance/blob/main/references/calculators.md) support all four families. Rerun `python3 scripts/install.py` from that checkout after updating it.
 
 ```text
+$use Which features have examples but still lack release evidence?
+$use Test two self-loops before each exit in our order model.
+$use Compute agreement with missing ratings and check the exclusions.
+$use Check whether a restart reset the agent step cap.
 $use Check whether our AI grader misses errors compared with human labels.
 $use Test how our agent resumes after a timed-out write without duplicating it.
 ```
