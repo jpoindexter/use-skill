@@ -17,6 +17,15 @@ Built test-first (RED → GREEN, per TDD-for-documentation):
 
 Test task: "plan a settings screen for a React app" against an inventory of ~150 skills.
 
+## AI quality and agent loops
+
+With [Product Acceptance](https://github.com/jpoindexter/product-acceptance) installed, `$use` can select from 100 [Evals workflows](https://github.com/jpoindexter/product-acceptance/blob/main/references/catalog.md#evals-for-ai-engineers) and 120 [Loop Engineering workflows](https://github.com/jpoindexter/product-acceptance/blob/main/references/catalog.md#loop-engineering-playbook). Rerun `python3 scripts/install.py` from that checkout after updating it.
+
+```text
+$use Check whether our AI grader misses errors compared with human labels.
+$use Test how our agent resumes after a timed-out write without duplicating it.
+```
+
 ## How it works
 
 1. State the task in one line.
@@ -65,7 +74,7 @@ Typing `/use` requires knowing this skill exists — the same discovery problem 
 - [`find-skills`](https://skills.sh/) — discovers and installs *new* skills from the ecosystem. `/use` routes skills you already have; when the sweep finds a gap, `find-skills` fills it.
 - [`biz-skills`](https://github.com/jpoindexter/biz-skills) — 264 business frameworks as a `/biz` dispatcher, same routing philosophy scoped to one library.
 - [`product-management-skills`](https://github.com/jpoindexter/product-management-skills) — `/pm` dispatcher for evidence-based product discovery, strategy, metrics, delivery, and AI-product decisions.
-- [Product Acceptance](https://github.com/jpoindexter/product-acceptance) — `product-acceptance` routes the [BDD, ISTQB, Modern Software Testing Techniques and companion catalog](https://github.com/jpoindexter/product-acceptance/blob/main/references/catalog.md). Install the suite with `python3 scripts/install.py` from that checkout.
+- [Product Acceptance](https://github.com/jpoindexter/product-acceptance) — `product-acceptance` routes the [catalog of BDD, ISTQB, Modern Software Testing Techniques, Evals for AI Engineers, Loop Engineering and companion skills](https://github.com/jpoindexter/product-acceptance/blob/main/references/catalog.md). Install the suite with `python3 scripts/install.py` from that checkout.
 
 ## License
 
