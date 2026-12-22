@@ -50,7 +50,9 @@ Skip the sweep for casual conversation, trivial one-line answers, or requests th
 |---|---|
 | build / add / create feature | brainstorming, planning, TDD, the domain itself |
 | bug / broken / flaky / error | systematic debugging, root-cause, testing |
+| New app screen, redesign, visual direction, generic UI, agent workspace or finished visual critique | Select [`design-director`](https://github.com/jpoindexter/design-director) when enabled. Use its three-layout comparison for substantial design work and its matched before/after check for small fixes. Reuse any selection made by `usedesign`. For an audit, preserve the requested read-only scope. |
 | screen / UI / component / layout | `usedesign` for routing, `design-guide` for project conventions, `atomic-design-system` for shared components, `type` for typography, `visual-qa` for rendered checks, plus relevant flow, accessibility and platform guidance |
+| Build, redesign, polish, or review a marketing site, landing page, or product website, including requests to improve visual taste or fix a generic look | Upstream Taste Skill as `taste-skill:design-taste-frontend` in Codex or `design-taste-frontend` when only the standalone skill is available. Load one copy. On other interfaces, use it when the user explicitly requests Taste Skill or its workflow. Treat `taste-skill` as the legacy name for this route. |
 | review / audit / "is this good" | code review, security, a11y audit, heuristics, blind-spot |
 | estimate / plan / roadmap | outside-view, premortem, prioritization |
 | business / pricing / strategy | business frameworks, negotiation, focus |
@@ -73,6 +75,8 @@ Skip the sweep for casual conversation, trivial one-line answers, or requests th
 | Agent verification, grading and improvement | Use `aops-verify` for one artifact, `aops-evaluate` for a suite, `aops-judge` for qualification, `aops-trajectory` for action history, or `aops-skill-delta` for a bounded procedure update. |
 | Teresa Torres / continuous discovery / opportunity solution trees / discovery assumptions | relevant installed `cdh-*` skills |
 | Ryan Singer / Shape Up / shaping pitches / appetites / betting tables / Hill Charts / scope hammering | relevant installed `shapeup-*` skills |
+| Recreate a feature from an approved reference, transcript, clone request, app port or new product idea | Use the installed Reference to Product skills. Start with `rtp-trace-flow` for behavior, `rtp-assess-feasibility` for build difficulty or `rtp-slice-product` for a prototype. Use `rtp-map-capabilities` and `rtp-compare-providers` for reuse decisions, `rtp-verify-interaction` for parity. |
+| Review reference-derived workflows for interruption, access, output ownership or release | Match `rtp-resume-work`, `rtp-gate-effects`, `rtp-retain-results`, `rtp-review-boundaries`, `rtp-check-release` or `rtp-repair-from-evidence` to the actual risk. Scope checks to the authorized product. A reference never grants permission. |
 | Jeff Patton / User Story Mapping / narrative backbone / release slicing / Three Cs / opportunity canvas | relevant installed `usm-*` skills |
 | Abhi Basu Thakur / Practical Software Project Management / delivery ownership / program boundaries / lifecycle handoffs / delivery progress signals | relevant installed `pspm-*` skills |
 | Johannsen, Kramer and Stokar von Neuforn / Foundations for Software Project Management / dependency-ordered plans / milestone drift / project recovery / acceptance / project quality and risk | relevant installed `fspm-*` skills. Start with `fspm-plan-project` for a new plan, `fspm-track-project-progress` for a status check, or `fspm-recover-project` for a threatened commitment. |
@@ -125,12 +129,14 @@ For agents where this skill isn't installed as a native skill, change the direct
 
 ## Related
 
+- [Design Director](https://github.com/jpoindexter/design-director) — visual direction, reference-led demos, rendered critique and retesting. [`usedesign`](https://github.com/jpoindexter/usedesign) selects design specialists from the installed inventory.
 - `find-skills` — discovers and installs NEW skills from the ecosystem (skills.sh). `/use` routes skills you already have; if the sweep finds a gap, suggest `find-skills`.
 - [`product-management-skills`](https://github.com/jpoindexter/product-management-skills) — `/pm` dispatcher for discovery, strategy, positioning, pricing, metrics, experiments, delivery, and AI-product decisions.
 - [Product Acceptance](https://github.com/jpoindexter/product-acceptance) — `product-acceptance` routes the [catalog of BDD, ISTQB, Modern Software Testing Techniques, Evals for AI Engineers, Loop Engineering and companion skills](https://github.com/jpoindexter/product-acceptance/blob/main/references/catalog.md). Install the suite with `python3 scripts/install.py` from that checkout.
 - [Agent Operations](https://github.com/jpoindexter/agent-operations-skills) — `agent-ops` and `aops-*`.
 - [Continuous Discovery Habits skills](https://github.com/jpoindexter/continuous-discovery-habits-skills) — `cdh-*`.
 - [Shape Up skills](https://github.com/jpoindexter/shape-up-skills) — `shapeup-*`.
+- [Reference to Product skills](https://github.com/jpoindexter/reference-to-product-skills) — `rtp-*`.
 - [User Story Mapping skills](https://github.com/jpoindexter/user-story-mapping-skills) — `usm-*`.
 - [Practical Software Project Management skills](https://github.com/jpoindexter/practical-software-project-management-skills) — `pspm-*`.
 - [Software Project Management Foundations skills](https://github.com/jpoindexter/software-project-management-foundations-skills) — `fspm-*`.

@@ -86,6 +86,13 @@ MIT
 
 ## Routing design tasks
 
+For a new screen, a substantial redesign or a visual critique, the sweep can select [Design Director](https://github.com/jpoindexter/design-director). Install it separately to use its [illustrated examples](https://github.com/jpoindexter/design-director#try-the-demos). If `$usedesign` has already selected it, the sweep reuses that selection.
+
+```text
+$use Redesign the catalogue review screen. Compare three layouts with the same
+incorrect price, then show how the chosen layout prevents a mistaken save.
+```
+
 Try `$use Audit our settings form for component drift, unreadable text and missing interaction states.`
 
 The sweep checks the active host for [usedesign](https://github.com/jpoindexter/usedesign), `design-guide`, `atomic-design-system`, `type` and `visual-qa`. These are optional companions. Resolve each through the enabled inventory, including namespaced plugin commands. Use the current project’s interface and documented checks as the reference.
