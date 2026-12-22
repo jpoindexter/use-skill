@@ -83,3 +83,9 @@ Typing `/use` requires knowing this skill exists — the same discovery problem 
 ## License
 
 MIT
+
+## Routing design tasks
+
+Try `$use Audit our settings form for component drift, unreadable text and missing interaction states.`
+
+The sweep checks the active host for [usedesign](https://github.com/jpoindexter/usedesign), `design-guide`, `atomic-design-system`, `type` and `visual-qa`. These are optional companions. Resolve each through the enabled inventory, including namespaced plugin commands. Use the current project’s interface and documented checks as the reference.

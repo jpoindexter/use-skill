@@ -50,7 +50,7 @@ Skip the sweep for casual conversation, trivial one-line answers, or requests th
 |---|---|
 | build / add / create feature | brainstorming, planning, TDD, the domain itself |
 | bug / broken / flaky / error | systematic debugging, root-cause, testing |
-| screen / UI / component / layout | design systems, flows, components, accessibility, platform HIG |
+| screen / UI / component / layout | `usedesign` for routing, `design-guide` for project conventions, `atomic-design-system` for shared components, `type` for typography, `visual-qa` for rendered checks, plus relevant flow, accessibility and platform guidance |
 | review / audit / "is this good" | code review, security, a11y audit, heuristics, blind-spot |
 | estimate / plan / roadmap | outside-view, premortem, prioritization |
 | business / pricing / strategy | business frameworks, negotiation, focus |
