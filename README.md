@@ -23,7 +23,7 @@ Install [Audio Effect Skills](https://github.com/jpoindexter/audio-effect-skills
 
 ## Idiomatic Rust
 
-Install [Idiomatic Rust Skills](https://github.com/jpoindexter/idiomatic-rust-skills) from its checkout with `python3 scripts/install.py`. Try `$use Avoid copying unedited playlist names in Rust` or `$use Review a queued Rust Play command after track replacement`. The `idiomatic-rust` runner can select an `idr-*` procedure, walk through related decisions and run a bundled Rust example locally.
+Install [Idiomatic Rust Skills](https://github.com/jpoindexter/idiomatic-rust-skills) from its checkout with `python3 scripts/install.py`. Try `$use Avoid copying unedited playlist names in Rust` or `$use Review a queued Rust Play command after track replacement`. For import failures try `$use Trace errors dropped by flat_map in Rust`. The `idiomatic-rust` runner can select an `idr-*` procedure, walk through related decisions and run a bundled Rust example locally.
 
 ## Rust concurrency
 
