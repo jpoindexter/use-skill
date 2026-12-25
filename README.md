@@ -19,7 +19,7 @@ Test task: "plan a settings screen for a React app" against an inventory of ~150
 
 ## Rust concurrency
 
-Install [Rust Atomics Skills](https://github.com/jpoindexter/rust-atomics-skills) from its checkout with `python3 scripts/install.py`. Try `$use Review the release/acquire handoff in this Rust buffer` or `$use Diagnose a missed Condvar wakeup`. The `rust-atomics` runner selects focused `ral-*` procedures. Try `$use Compare Rust atomic instructions on this machine` for the local compiler probes. The optional Rust experiments run locally and do not play audio.
+Install [Rust Atomics Skills](https://github.com/jpoindexter/rust-atomics-skills) from its checkout with `python3 scripts/install.py`. Try `$use Review the release/acquire handoff in this Rust buffer` or `$use Diagnose a missed Condvar wakeup`. The `rust-atomics` runner selects focused `ral-*` procedures. Try `$use Compare Rust atomic instructions on this machine` for the local compiler probes. For worker state reuse, try `$use Review AtomicBool::get_mut between batches`. The optional Rust experiments run locally and do not play audio.
 
 ## Music processing
 
