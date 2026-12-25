@@ -19,7 +19,7 @@ Test task: "plan a settings screen for a React app" against an inventory of ~150
 
 ## Audio effects and plugin hosts
 
-Install [Audio Effect Skills](https://github.com/jpoindexter/audio-effect-skills) with `python3 scripts/install.py` from its checkout. Try `$use Diagnose a click when turning the EQ knob` or `$use Trace VST3 automation that arrives one block late`. The `audio-effects` runner selects focused `afx-*` procedures. Its calculators and optional C++17 example run offline without playing audio.
+Install [Audio Effect Skills](https://github.com/jpoindexter/audio-effect-skills) with `python3 scripts/install.py` from its checkout. Try `$use Diagnose a click when turning the EQ knob` or `$use Trace VST3 automation that arrives one block late`. The `audio-effects` runner selects focused `afx-*` procedures. Try `$use Find the procedures for Pirkle PDF page 459` to locate delay timing, or `$use Compare my filter gain and phase table` for the response calculator. The examples run offline without playing audio.
 
 ## Rust concurrency
 
