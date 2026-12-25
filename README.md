@@ -17,6 +17,10 @@ Built test-first (RED → GREEN, per TDD-for-documentation):
 
 Test task: "plan a settings screen for a React app" against an inventory of ~150 skills.
 
+## Rust concurrency
+
+Install [Rust Atomics Skills](https://github.com/jpoindexter/rust-atomics-skills) from its checkout with `python3 scripts/install.py`. Try `$use Review the release/acquire handoff in this Rust buffer` or `$use Diagnose a missed Condvar wakeup`. The `rust-atomics` runner selects focused `ral-*` procedures. Its optional Rust experiments run locally and do not play audio.
+
 ## Music processing
 
 For beat timing, waveform previews, song identification and other music analysis jobs, install [Music Processing Skills](https://github.com/jpoindexter/music-processing-skills) with `python3 scripts/install.py` from its checkout. The `music-processing` runner selects focused `fmp-*` procedures. For example, try `$use Check if a moved song still fits my saved cues`, `$use Estimate BPM from onset strengths` or `$use Diagnose beat drift from paired timestamps`. For a quiet mixer, try `$use Trace the level drop from these dBFS readings`. For a passage in Müller’s 2015 book, try `$use Find the skills for Fundamentals of Music Processing section 2.1.1`. The [section map](https://github.com/jpoindexter/music-processing-skills/blob/main/SECTIONS.md) and numerical examples work offline after installation.
