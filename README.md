@@ -19,7 +19,7 @@ Test task: "plan a settings screen for a React app" against an inventory of ~150
 
 ## Music processing
 
-For beat timing, waveform previews, song identification and other music analysis jobs, install [Music Processing Skills](https://github.com/jpoindexter/music-processing-skills) with `python3 scripts/install.py` from its checkout. The `music-processing` runner selects focused `fmp-*` procedures. For example, try `$use Check if a moved song still fits my saved cues`, `$use Estimate BPM from onset strengths` or `$use Diagnose beat drift from paired timestamps`. The numerical examples run locally without playing audio.
+For beat timing, waveform previews, song identification and other music analysis jobs, install [Music Processing Skills](https://github.com/jpoindexter/music-processing-skills) with `python3 scripts/install.py` from its checkout. The `music-processing` runner selects focused `fmp-*` procedures. For example, try `$use Check if a moved song still fits my saved cues`, `$use Estimate BPM from onset strengths` or `$use Diagnose beat drift from paired timestamps`. For a quiet mixer, try `$use Trace the level drop from these dBFS readings`. The numerical examples run locally without playing audio.
 
 ## Product acceptance and agent loops
 
