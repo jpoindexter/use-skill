@@ -17,6 +17,10 @@ Built test-first (RED → GREEN, per TDD-for-documentation):
 
 Test task: "plan a settings screen for a React app" against an inventory of ~150 skills.
 
+## Music processing
+
+For beat timing, waveform previews, song identification and other music analysis jobs, install [Music Processing Skills](https://github.com/jpoindexter/music-processing-skills) with `python3 scripts/install.py` from its checkout. The `music-processing` runner selects focused `fmp-*` procedures. For example, try `$use Check if a moved song still fits my saved cues` or `$use Diagnose beat drift from paired timestamps`. The numerical examples run locally without playing audio.
+
 ## Product acceptance and agent loops
 
 With [Product Acceptance](https://github.com/jpoindexter/product-acceptance) installed, `$use` can select from 112 [BDD workflows](https://github.com/jpoindexter/product-acceptance/blob/main/references/catalog.md#bdd-focused-procedures), 94 [Modern Software Testing workflows](https://github.com/jpoindexter/product-acceptance/blob/main/references/catalog.md#modern-software-testing-techniques), 129 [Evals workflows](https://github.com/jpoindexter/product-acceptance/blob/main/references/catalog.md#evals-for-ai-engineers), and 178 [Loop Engineering workflows](https://github.com/jpoindexter/product-acceptance/blob/main/references/catalog.md#loop-engineering-playbook). The [focused routes](https://github.com/jpoindexter/product-acceptance/blob/main/references/routing.md#focused-procedures) cover 145 additional commands and the [offline calculators](https://github.com/jpoindexter/product-acceptance/blob/main/references/calculators.md) support all four families. Rerun `python3 scripts/install.py` from that checkout after updating it.
