@@ -21,6 +21,10 @@ Test task: "plan a settings screen for a React app" against an inventory of ~150
 
 Install [Audio Effect Skills](https://github.com/jpoindexter/audio-effect-skills) with `python3 scripts/install.py` from its checkout. Try `$use Diagnose a click when turning the EQ knob` or `$use Trace VST3 automation that arrives one block late`. The `audio-effects` runner selects focused `afx-*` procedures. Try `$use Find the procedures for Pirkle PDF page 459` to locate delay timing, or `$use Compare my filter gain and phase table` for the response calculator. With the second-edition PDF supplied locally, try `$use Find zipper noise in the Pirkle index and show the related skill`. Only the optional index reader needs PyMuPDF. The examples run offline without playing audio.
 
+## Idiomatic Rust
+
+Install [Idiomatic Rust Skills](https://github.com/jpoindexter/idiomatic-rust-skills) from its checkout with `python3 scripts/install.py`. Try `$use Avoid copying unedited playlist names in Rust` or `$use Review a queued Rust Play command after track replacement`. The `idiomatic-rust` runner can select an `idr-*` procedure, walk through related decisions and run a bundled Rust example locally.
+
 ## Rust concurrency
 
 Install [Rust Atomics Skills](https://github.com/jpoindexter/rust-atomics-skills) from its checkout with `python3 scripts/install.py`. Try `$use Review the release/acquire handoff in this Rust buffer` or `$use Diagnose a missed Condvar wakeup`. The `rust-atomics` runner selects focused `ral-*` procedures. Try `$use Compare Rust atomic instructions on this machine` for the local compiler probes. For worker state reuse, try `$use Review AtomicBool::get_mut between batches`. The optional Rust experiments run locally and do not play audio.
